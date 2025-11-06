@@ -4,14 +4,20 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"mini-distributed-system/registry"
 	"net/http"
 )
 
 func Start(ctx context.Context,
 	serviceName, hose, port string,
+	reg registry.Registration,
 	registerHandlersFunc func()) (context.Context, error) {
 	registerHandlersFunc()
 	ctx = startService(ctx, serviceName, hose, port)
+	err := registry.RegisterService(reg)
+	if err != nil {
+		return ctx, err
+	}
 
 	return ctx, nil
 }
@@ -24,6 +30,10 @@ func startService(ctx context.Context, serviceName, host string, port string) co
 
 	go func() {
 		log.Println(srv.ListenAndServe())
+		err := registry.ShutDownService(fmt.Sprintf("http://%s:%s", host, port))
+		if err != nil {
+			log.Println(err)
+		}
 		cancel()
 	}()
 
@@ -31,6 +41,10 @@ func startService(ctx context.Context, serviceName, host string, port string) co
 		log.Printf("%v started. Press any key to stop. \n", serviceName)
 		var s string
 		fmt.Scanln(&s)
+		err := registry.ShutDownService(fmt.Sprintf("http://%s:%s", host, port))
+		if err != nil {
+			log.Println(err)
+		}
 		srv.Shutdown(ctx)
 		cancel()
 	}()
