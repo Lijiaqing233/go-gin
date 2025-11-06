@@ -30,7 +30,7 @@ var reg = registry{
 type RegistryService struct{}
 
 func (s RegistryService) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	log.Println("")
+	log.Println("Request received")
 	switch r.Method {
 	case http.MethodPost:
 		dec := json.NewDecoder(r.Body)
