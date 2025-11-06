@@ -1,6 +1,9 @@
 package grades
 
-import "fmt"
+import (
+	"fmt"
+	"sync"
+)
 
 type Student struct {
 	ID        int
@@ -10,6 +13,11 @@ type Student struct {
 }
 
 type Students []Student
+
+var (
+	students      Students
+	studentsMutex sync.Mutex
+)
 
 type Grade struct {
 	Title string
@@ -26,8 +34,6 @@ func (s Student) Average() float32 {
 
 	return result / float32(len(s.Grades))
 }
-
-var students Students
 
 func (ss Students) GetById(id int) (*Student, error) {
 
@@ -47,7 +53,3 @@ const (
 	GradeTest = GradeType("Test")
 	GradeExam = GradeType("Exam")
 )
-
-func main() {
-
-}
