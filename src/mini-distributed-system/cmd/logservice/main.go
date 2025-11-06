@@ -5,17 +5,26 @@ import (
 	"fmt"
 	stlog "log"
 	"mini-distributed-system/log"
+	"mini-distributed-system/registry"
 	"mini-distributed-system/service"
 )
 
 func main() {
 	log.Run("./distributed.log")
 	host, port := "localhost", "4000"
+
+	serviceAddress := fmt.Sprintf("http://%s:%s", host, port)
+
+	r := registry.Registration{
+		ServiceName: "LogService",
+		ServiceURL:  serviceAddress,
+	}
+
 	ctx, err := service.Start(
 		context.Background(),
-		"Log Service",
 		host,
 		port,
+		r,
 		log.RegisterHandlers,
 	)
 

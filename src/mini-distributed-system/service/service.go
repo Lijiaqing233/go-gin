@@ -9,11 +9,12 @@ import (
 )
 
 func Start(ctx context.Context,
-	serviceName, hose, port string,
+	host, port string,
 	reg registry.Registration,
 	registerHandlersFunc func()) (context.Context, error) {
+
 	registerHandlersFunc()
-	ctx = startService(ctx, serviceName, hose, port)
+	ctx = startService(ctx, reg.ServiceName, host, port)
 	err := registry.RegisterService(reg)
 	if err != nil {
 		return ctx, err
@@ -22,7 +23,7 @@ func Start(ctx context.Context,
 	return ctx, nil
 }
 
-func startService(ctx context.Context, serviceName, host string, port string) context.Context {
+func startService(ctx context.Context, serviceName registry.ServiceName, host string, port string) context.Context {
 	ctx, cancel := context.WithCancel(ctx)
 
 	var srv http.Server
