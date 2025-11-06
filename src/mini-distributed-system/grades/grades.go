@@ -1,0 +1,53 @@
+package grades
+
+import "fmt"
+
+type Student struct {
+	ID        int
+	FirstName string
+	LastName  string
+	Grades    []Grade
+}
+
+type Students []Student
+
+type Grade struct {
+	Title string
+	Type  string
+	Score float32
+}
+
+func (s Student) Average() float32 {
+	var result float32
+
+	for _, grade := range s.Grades {
+		result += grade.Score
+	}
+
+	return result / float32(len(s.Grades))
+}
+
+var students Students
+
+func (ss Students) GetById(id int) (*Student, error) {
+
+	for i := range ss {
+		if ss[i].ID == id {
+			return &ss[i], nil
+		}
+	}
+
+	return nil, fmt.Errorf("student %d not found", id)
+}
+
+type GradeType string
+
+const (
+	GradeQuiz = GradeType("Quiz")
+	GradeTest = GradeType("Test")
+	GradeExam = GradeType("Exam")
+)
+
+func main() {
+
+}
