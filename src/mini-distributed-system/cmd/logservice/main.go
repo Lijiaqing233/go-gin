@@ -16,7 +16,7 @@ func main() {
 	serviceAddress := fmt.Sprintf("http://%s:%s", host, port)
 
 	r := registry.Registration{
-		ServiceName: "LogService",
+		ServiceName: registry.LogService,
 		ServiceURL:  serviceAddress,
 	}
 
